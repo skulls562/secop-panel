@@ -1,0 +1,106 @@
+:root {
+  --fondo: #f6f7f9;
+  --superficie: #ffffff;
+  --borde: #d9dde3;
+  --texto: #14181f;
+  --texto-suave: #4b5563;
+  --acento: #0b6e6e;
+  --acento-fuerte: #064e4e;
+  --acento-texto: #ffffff;
+  --barra: #0b6e6e;
+  --error: #b42318;
+  --foco: #1d4ed8;
+  color-scheme: light;
+}
+
+:root[data-tema="dark"] {
+  --fondo: #0e1217;
+  --superficie: #161b22;
+  --borde: #2b333d;
+  --texto: #e8ecf1;
+  --texto-suave: #a3adba;
+  --acento: #4fd1c5;
+  --acento-fuerte: #81e6d9;
+  --acento-texto: #06201e;
+  --barra: #4fd1c5;
+  --error: #ff8a80;
+  --foco: #8ab4ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--acento-fuerte); }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+
+.saltar { position: absolute; left: -999px; top: 0; background: var(--superficie); padding: 0.5rem 1rem; z-index: 10; }
+.saltar:focus { left: 0.5rem; top: 0.5rem; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cabecera { background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.cabecera-interior { max-width: 72rem; margin: 0 auto; padding: 0.75rem 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.marca { font-weight: 700; text-decoration: none; color: var(--texto); margin-right: auto; }
+.nav { display: flex; gap: 0.25rem; }
+.nav a { padding: 0.4rem 0.75rem; border-radius: 0.5rem; text-decoration: none; color: var(--texto-suave); }
+.nav a[aria-current="page"] { background: var(--acento); color: var(--acento-texto); }
+.principal { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.pie { max-width: 72rem; margin: 0 auto; padding: 1rem; color: var(--texto-suave); font-size: 0.875rem; border-top: 1px solid var(--borde); }
+
+.boton { border: 1px solid var(--acento); background: var(--acento); color: var(--acento-texto); padding: 0.5rem 1rem; border-radius: 0.5rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+.boton-sec { background: transparent; color: var(--acento-fuerte); }
+
+.filtros { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); margin-bottom: 1.25rem; }
+.filtros label { display: grid; gap: 0.25rem; font-size: 0.875rem; color: var(--texto-suave); }
+.filtros input, .filtros select { font: inherit; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 0.5rem; background: var(--fondo); color: var(--texto); min-width: 0; }
+.filtros .campo-ancho { grid-column: 1 / -1; }
+.filtros .acciones { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.resumen { color: var(--texto-suave); margin: 0 0 0.75rem; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; }
+.tarjeta h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.tarjeta h3 a { color: var(--texto); text-decoration: none; }
+.tarjeta h3 a:hover { text-decoration: underline; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--texto-suave); font-size: 0.875rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.descripcion { margin: 0.5rem 0 0; color: var(--texto-suave); overflow-wrap: anywhere; }
+.etiqueta { display: inline-block; padding: 0.1rem 0.5rem; border: 1px solid var(--borde); border-radius: 999px; font-size: 0.8rem; }
+
+.paginacion { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1.25rem; }
+.paginacion [aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+.estado { background: var(--superficie); border: 1px dashed var(--borde); border-radius: 0.75rem; padding: 2rem 1rem; text-align: center; }
+.estado-error { border-color: var(--error); }
+.estado-error h2 { color: var(--error); }
+
+.kpis { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 1rem 0 1.5rem; }
+.kpi { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; }
+.kpi dt { color: var(--texto-suave); font-size: 0.875rem; }
+.kpi dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.graficos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.grafico { background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; }
+.barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.barra-fila { display: grid; gap: 0.2rem; font-size: 0.875rem; }
+.barra-etiqueta { display: flex; justify-content: space-between; gap: 0.5rem; }
+.barra-etiqueta span:first-child { overflow-wrap: anywhere; }
+.barra-valor { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barra-pista { height: 0.6rem; background: var(--borde); border-radius: 999px; overflow: hidden; }
+.barra-relleno { height: 100%; background: var(--barra); border-radius: 999px; }
+
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; }
+.ficha dt { color: var(--texto-suave); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 36rem) { .ficha { grid-template-columns: 1fr; gap: 0.1rem; } .ficha dt { margin-top: 0.5rem; } }
+
+.esqueleto { background: linear-gradient(90deg, var(--borde), var(--superficie), var(--borde)); background-size: 200% 100%; animation: brillo 1.4s linear infinite; border-radius: 0.75rem; height: 5.5rem; }
+@keyframes brillo { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .esqueleto { animation: none; } }
