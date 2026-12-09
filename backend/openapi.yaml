@@ -1,0 +1,559 @@
+openapi: 3.0.3
+info:
+  title: secop-panel API
+  version: 0.1.0
+  description: Procesos de contratación pública (SECOP II, Medellín y Bogotá). Solo
+    lectura.
+paths:
+  /api/entidades/:
+    get:
+      operationId: entidades_list
+      description: Entidades con su número de procesos.
+      parameters:
+      - in: query
+        name: ciudad
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - entidades
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEntidadList'
+          description: ''
+  /api/entidades/{id}/:
+    get:
+      operationId: entidades_retrieve
+      description: Entidades con su número de procesos.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este entidad.
+        required: true
+      tags:
+      - entidades
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entidad'
+          description: ''
+  /api/estadisticas/:
+    get:
+      operationId: estadisticas_retrieve
+      description: Agregados por entidad, mes y tipo; acepta los mismos filtros que
+        /procesos/.
+      parameters:
+      - in: query
+        name: ciudad
+        schema:
+          type: string
+      - in: query
+        name: desde
+        schema:
+          type: string
+      - in: query
+        name: entidad
+        schema:
+          type: string
+      - in: query
+        name: entidad_id
+        schema:
+          type: string
+      - in: query
+        name: estado
+        schema:
+          type: string
+      - in: query
+        name: hasta
+        schema:
+          type: string
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: tipo
+        schema:
+          type: string
+      - in: query
+        name: valor_max
+        schema:
+          type: string
+      - in: query
+        name: valor_min
+        schema:
+          type: string
+      tags:
+      - estadisticas
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Estadisticas'
+          description: ''
+  /api/procesos/:
+    get:
+      operationId: procesos_list
+      description: Lista paginada y filtrable de procesos, y detalle por `id_proceso`.
+      parameters:
+      - in: query
+        name: ciudad
+        schema:
+          type: string
+      - in: query
+        name: desde
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: entidad
+        schema:
+          type: string
+        description: Nombre de entidad (contiene)
+      - in: query
+        name: entidad_id
+        schema:
+          type: number
+      - in: query
+        name: estado
+        schema:
+          type: string
+      - in: query
+        name: hasta
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: orden
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - -fecha
+            - -id
+            - -valor
+            - fecha
+            - id
+            - valor
+        description: |-
+          Orden (prefija con - para descendente)
+
+          * `fecha` - Fecha
+          * `-fecha` - Fecha (descendente)
+          * `valor` - Valor
+          * `-valor` - Valor (descendente)
+          * `id` - Id
+          * `-id` - Id (descendente)
+        explode: false
+        style: form
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en objeto o descripción
+      - in: query
+        name: tipo
+        schema:
+          type: string
+      - in: query
+        name: valor_max
+        schema:
+          type: number
+      - in: query
+        name: valor_min
+        schema:
+          type: number
+      tags:
+      - procesos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProcesoListaList'
+          description: ''
+  /api/procesos/{id_proceso}/:
+    get:
+      operationId: procesos_retrieve
+      description: Lista paginada y filtrable de procesos, y detalle por `id_proceso`.
+      parameters:
+      - in: path
+        name: id_proceso
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._-]{3,40}$
+        required: true
+      tags:
+      - procesos
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcesoDetalle'
+          description: ''
+  /api/salud/:
+    get:
+      operationId: salud_retrieve
+      description: 'Healthcheck: comprueba la conexión a la base y devuelve el tamaño
+        de los datos.'
+      tags:
+      - salud
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Salud'
+          description: ''
+components:
+  schemas:
+    Entidad:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 300
+        nit:
+          type: string
+          maxLength: 30
+        ciudad:
+          type: string
+          maxLength: 80
+        departamento:
+          type: string
+          maxLength: 80
+        total_procesos:
+          type: integer
+          readOnly: true
+      required:
+      - ciudad
+      - id
+      - nombre
+      - total_procesos
+    EntidadDetalle:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 300
+        nit:
+          type: string
+          maxLength: 30
+        ciudad:
+          type: string
+          maxLength: 80
+        departamento:
+          type: string
+          maxLength: 80
+      required:
+      - ciudad
+      - id
+      - nombre
+    EntidadResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 300
+        ciudad:
+          type: string
+          maxLength: 80
+      required:
+      - ciudad
+      - id
+      - nombre
+    Estadisticas:
+      type: object
+      properties:
+        totales:
+          $ref: '#/components/schemas/_Totales'
+        por_entidad:
+          type: array
+          items:
+            $ref: '#/components/schemas/_PorEntidad'
+        por_mes:
+          type: array
+          items:
+            $ref: '#/components/schemas/_PorMes'
+        por_tipo:
+          type: array
+          items:
+            $ref: '#/components/schemas/_PorTipo'
+      required:
+      - por_entidad
+      - por_mes
+      - por_tipo
+      - totales
+    PaginatedEntidadList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entidad'
+    PaginatedProcesoListaList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProcesoLista'
+    ProcesoDetalle:
+      type: object
+      properties:
+        id_proceso:
+          type: string
+          maxLength: 40
+        entidad:
+          allOf:
+          - $ref: '#/components/schemas/EntidadDetalle'
+          readOnly: true
+        objeto:
+          type: string
+        descripcion:
+          type: string
+        fecha_publicacion:
+          type: string
+          format: date-time
+        fase:
+          type: string
+          maxLength: 120
+        estado:
+          type: string
+          maxLength: 120
+        modalidad:
+          type: string
+          maxLength: 200
+        tipo_contrato:
+          type: string
+          maxLength: 200
+        precio_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        duracion:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+        unidad_duracion:
+          type: string
+          maxLength: 40
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+      required:
+      - entidad
+      - fecha_publicacion
+      - id_proceso
+      - objeto
+    ProcesoLista:
+      type: object
+      properties:
+        id_proceso:
+          type: string
+          maxLength: 40
+        entidad:
+          allOf:
+          - $ref: '#/components/schemas/EntidadResumen'
+          readOnly: true
+        objeto:
+          type: string
+        descripcion:
+          type: string
+          readOnly: true
+        fecha_publicacion:
+          type: string
+          format: date-time
+        estado:
+          type: string
+          maxLength: 120
+        modalidad:
+          type: string
+          maxLength: 200
+        tipo_contrato:
+          type: string
+          maxLength: 200
+        precio_base:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+      required:
+      - descripcion
+      - entidad
+      - fecha_publicacion
+      - id_proceso
+      - objeto
+    Salud:
+      type: object
+      properties:
+        estado:
+          type: string
+        base_de_datos:
+          type: string
+        procesos:
+          type: integer
+      required:
+      - base_de_datos
+      - estado
+      - procesos
+    _PorEntidad:
+      type: object
+      properties:
+        entidad_id:
+          type: integer
+        entidad:
+          type: string
+        total:
+          type: integer
+        valor_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,22}(?:\.\d{0,2})?$
+      required:
+      - entidad
+      - entidad_id
+      - total
+      - valor_total
+    _PorMes:
+      type: object
+      properties:
+        mes:
+          type: string
+        total:
+          type: integer
+        valor_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,22}(?:\.\d{0,2})?$
+      required:
+      - mes
+      - total
+      - valor_total
+    _PorTipo:
+      type: object
+      properties:
+        tipo:
+          type: string
+        total:
+          type: integer
+      required:
+      - tipo
+      - total
+    _Totales:
+      type: object
+      properties:
+        procesos:
+          type: integer
+        entidades:
+          type: integer
+        valor_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,22}(?:\.\d{0,2})?$
+        valor_promedio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,22}(?:\.\d{0,2})?$
+      required:
+      - entidades
+      - procesos
+      - valor_promedio
+      - valor_total

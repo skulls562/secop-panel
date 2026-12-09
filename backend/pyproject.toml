@@ -1,0 +1,80 @@
+[project]
+name = "secop-panel-backend"
+version = "0.1.0"
+description = "Backend Django + DRF del panel de contratación pública SECOP II."
+requires-python = ">=3.13"
+dependencies = [
+    "django>=5.2,<6",
+    "djangorestframework>=3.16",
+    "django-filter>=25.1",
+    "django-cors-headers>=4.7",
+    "drf-spectacular>=0.28",
+    "httpx>=0.28",
+    "dj-database-url>=3.0",
+    "psycopg[binary]>=3.2",
+    "gunicorn>=23",
+    "whitenoise>=6.9",
+    "mcp>=2.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.11",
+    "pytest-cov>=6",
+    "pytest-asyncio>=1",
+    "respx>=0.22",
+    "ruff>=0.12",
+    "mypy>=1.17",
+    "django-stubs[compatible-mypy]>=5.2",
+    "djangorestframework-stubs[compatible-mypy]>=3.16",
+    "pip-audit>=2.9",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["panel/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "T20", "DJ"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"mcp_bridge/tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["panel/migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings_test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore:No directory at:UserWarning"]
+
+[tool.coverage.run]
+source = ["panel", "mcp_bridge", "config"]
+omit = ["*/migrations/*", "config/wsgi.py", "mcp_bridge/__main__.py"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[[tool.mypy.overrides]]
+module = ["django_filters.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["panel.filters"]
+disallow_subclassing_any = false
+warn_return_any = false
