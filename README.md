@@ -1,6 +1,6 @@
 # secop-panel
 
-**English summary.** A public-procurement dashboard built as a portfolio piece for an *AI-Powered Web
+A public-procurement dashboard built as a portfolio piece for an *AI-Powered Web
 Engineer (Next.js + Django)* profile. A Django 5 + Django REST Framework API serves real SECOP II
 (Colombia) tender data from datos.gov.co, with filtering, pagination, aggregate statistics, an OpenAPI
 schema and Swagger docs. A Next.js 15 (App Router, strict TypeScript) front end renders search, detail
