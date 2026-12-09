@@ -2,7 +2,7 @@ import pytest
 from django.db import IntegrityError
 
 from panel.models import Entidad, Proceso
-from panel.textos import limpiar, normalizar
+from panel.textos import limpiar, normalizar, sin_controles
 from tests.conftest import hacer_entidad, hacer_proceso
 
 
@@ -54,3 +54,8 @@ def test_limpiar_elimina_correos_y_numeros_largos() -> None:
 def test_limpiar_respeta_ids_cortos_y_vacios() -> None:
     assert limpiar("Proceso CO1.REQ.9400610 de 4 días") == "Proceso CO1.REQ.9400610 de 4 días"
     assert limpiar(None) == ""
+
+
+def test_sin_controles_repara_guiones_y_quita_controles_c1() -> None:
+    assert sin_controles("Rama Judicial  Dirección") == "Rama Judicial – Dirección"
+    assert sin_controles("ab") == "a—b"

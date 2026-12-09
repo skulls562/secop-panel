@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from django.db import transaction
 
 from panel.models import Entidad, Proceso
-from panel.textos import limpiar, normalizar
+from panel.textos import limpiar, normalizar, sin_controles
 
 from .fuente import FilaCruda, FuenteSecop
 
@@ -29,7 +29,7 @@ class ResultadoImportacion:
 
 
 def _texto(valor: Any) -> str:
-    return " ".join(str(valor).split()) if valor is not None else ""
+    return " ".join(sin_controles(str(valor)).split()) if valor is not None else ""
 
 
 def _decimal(valor: Any) -> Decimal | None:
